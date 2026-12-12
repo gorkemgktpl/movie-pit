@@ -1,3 +1,103 @@
+import { Link } from 'react-router-dom'
+import { useReviews } from '../context/ReviewsContext.jsx'
+import Poster from '../components/Poster.jsx'
+import StarRating from '../components/StarRating.jsx'
+import GenreBadge from '../components/GenreBadge.jsx'
+import ReviewCard from '../components/ReviewCard.jsx'
+import { imageUrl } from '../services/tmdb.js'
+import { formatDate } from '../utils/format.js'
+
+function FeaturedReview({ review }) {
+  const backdrop = imageUrl(review.backdropPath, 'w1280')
+  return (
+    <section className="relative overflow-hidden rounded-2xl bg-zinc-900 text-white">
+      {backdrop && (
+        <img src={backdrop} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-transparent" />
+      <div className="relative grid gap-8 p-6 sm:grid-cols-[200px_1fr] sm:p-10">
+        <div className="hidden sm:block">
+          <Poster path={review.posterPath} title={review.movieTitle} size="w342" className="shadow-2xl" />
+        </div>
+        <div className="flex flex-col justify-center gap-4">
+          <span className="text-xs font-semibold uppercase tracking-widest text-pit-500">Öne çıkan inceleme</span>
+          <h1 className="font-display text-5xl leading-none tracking-wide sm:text-6xl">{review.title}</h1>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-300">
+            <span className="font-semibold text-white">
+              {review.movieTitle} ({review.year})
+            </span>
+            <span>·</span>
+            <span>{review.director}</span>
+            <StarRating value={review.rating} />
+          </div>
+          <p className="max-w-2xl text-zinc-300">{review.summary}</p>
+          <div className="flex flex-wrap gap-1">
+            {review.genres?.map((g) => <GenreBadge key={g} genre={g} />)}
+          </div>
+          <Link
+            to={`/inceleme/${review.id}`}
+            className="mt-2 w-fit rounded-md bg-pit-500 px-4 py-2 text-sm font-medium hover:bg-pit-600"
+          >
+            İncelemeyi oku →
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
-  return <h1 className="font-display text-4xl">Ana Sayfa</h1>
+  const { reviews } = useReviews()
+
+  if (reviews.length === 0) {
+    return (
+      <div className="flex flex-col items-center gap-4 py-24 text-center">
+        <h1 className="font-display text-5xl">Henüz inceleme yok</h1>
+        <p className="text-zinc-500">İlk film incelemeni yazarak başla.</p>
+        <Link to="/yeni" className="rounded-md bg-pit-500 px-4 py-2 text-sm font-medium text-white hover:bg-pit-600">
+          + İnceleme Yaz
+        </Link>
+      </div>
+    )
+  }
+
+  const sorted = [...reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const featured = sorted.find((r) => r.featured) ?? sorted[0]
+  const latest = sorted.filter((r) => r.id !== featured.id)
+  const average = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+
+  return (
+    <div className="flex flex-col gap-12">
+      <FeaturedReview review={featured} />
+
+      <section className="grid grid-cols-3 gap-4 text-center">
+        {[
+          { label: 'İnceleme', value: reviews.length },
+          { label: 'Ortalama puan', value: average.toFixed(1) },
+          { label: 'Son inceleme', value: formatDate(sorted[0].createdAt) },
+        ].map((s) => (
+          <div key={s.label} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+            <div className="font-display text-3xl tracking-wide">{s.value}</div>
+            <div className="text-xs text-zinc-500">{s.label}</div>
+          </div>
+        ))}
+      </section>
+
+      {latest.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-3xl tracking-wide">Son incelemeler</h2>
+            <Link to="/kesfet" className="text-sm text-pit-500 hover:underline">
+              Tümünü gör →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {latest.slice(0, 10).map((r) => (
+              <ReviewCard key={r.id} review={r} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  )
 }

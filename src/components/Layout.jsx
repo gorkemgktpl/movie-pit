@@ -12,7 +12,7 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-zinc-200 bg-zinc-50/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
         <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-          <NavLink to="/" className="font-display text-3xl tracking-wide text-pit-500">
+          <NavLink to="/" lang="en" className="font-display text-3xl tracking-wide text-pit-500">
             Movie Pit
           </NavLink>
           <ul className="flex flex-1 gap-4 text-sm">

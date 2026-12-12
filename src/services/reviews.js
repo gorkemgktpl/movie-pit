@@ -28,11 +28,12 @@ export function createReview(data) {
   return review
 }
 
-export function updateReview(id, changes) {
+// touch: false ise "son güncelleme" tarihi değişmez (ör. afişin otomatik eklenmesi)
+export function updateReview(id, changes, { touch = true } = {}) {
   let updated = null
   const reviews = getReviews().map((r) => {
     if (r.id === id) {
-      updated = { ...r, ...changes, id, updatedAt: new Date().toISOString() }
+      updated = { ...r, ...changes, id, updatedAt: touch ? new Date().toISOString() : r.updatedAt }
       return updated
     }
     return changes.featured ? { ...r, featured: false } : r
