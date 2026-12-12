@@ -4,8 +4,6 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 const links = [
   { to: '/', label: 'Ana Sayfa' },
   { to: '/kesfet', label: 'İncelemeler' },
-  { to: '/izleme-listesi', label: 'İzleme Listesi' },
-  { to: '/hakkimda', label: 'Hakkımda' },
 ]
 
 export default function Layout() {
@@ -17,7 +15,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 border-b border-zinc-200 bg-zinc-50/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
+      <header className="sticky top-0 z-10 bg-zinc-50/80 backdrop-blur dark:bg-zinc-950/80">
         <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
           <NavLink to="/" lang="en" className="font-display text-3xl tracking-wide text-pit-500">
             Movie Pit
