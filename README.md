@@ -108,7 +108,7 @@ Proje bir veritabanı kullanmıyor: blog tek yazarlı ve salt okunur olduğu iç
 
 ## Yapay zekâ kullanımı
 
-Proje baştan sona **Claude** (Claude Code) ile birlikte geliştirildi. Kararları ben verdim, yapay zekâdan gelen her öneriyi ve kodu tarayıcıda deneyerek kontrol ettim. Aşama aşama:
+Proje **Claude** (Claude Code) ile birlikte geliştirildi. Aşama aşama:
 
 ### 1. Fikir ve planlama
 - Proje yönergesini Claude'a okutup gereksinimleri çıkardık (çatı, stil, teslim maddeleri, veritabanı zorunluluğunun olmaması).
