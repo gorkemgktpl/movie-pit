@@ -59,11 +59,16 @@ export async function getPopularMovies(options) {
   return data.results.map(toSummary)
 }
 
+// TMDB'nin Türkçe tür adlarını uygulamadaki adlarla eşler
+const GENRE_NAMES = { 'Bilim-Kurgu': 'Bilim Kurgu', 'Vahşi Batı': 'Western', 'TV film': 'TV Filmi' }
+const normalizeGenre = (name) => GENRE_NAMES[name] ?? name
+
 // Detay: tür, süre, yönetmen, oyuncular, fragman ve benzer filmler tek istekte
+// (benzer filmler için "recommendations" kullanılır; "similar" çok alakasız sonuç veriyor)
 export async function getMovieDetails(tmdbId, options) {
   const m = await request(
     `/movie/${tmdbId}`,
-    { append_to_response: 'credits,videos,similar', include_video_language: 'tr,en' },
+    { append_to_response: 'credits,videos,recommendations', include_video_language: 'tr,en' },
     options,
   )
   const trailer =
@@ -72,7 +77,7 @@ export async function getMovieDetails(tmdbId, options) {
 
   return {
     ...toSummary(m),
-    genres: m.genres.map((g) => g.name),
+    genres: m.genres.map((g) => normalizeGenre(g.name)),
     runtime: m.runtime,
     tagline: m.tagline,
     director: m.credits?.crew.find((c) => c.job === 'Director')?.name ?? '',
@@ -83,6 +88,6 @@ export async function getMovieDetails(tmdbId, options) {
       profilePath: c.profile_path,
     })),
     trailerKey: trailer?.key ?? null,
-    similar: (m.similar?.results ?? []).slice(0, 6).map(toSummary),
+    similar: (m.recommendations?.results ?? []).slice(0, 6).map(toSummary),
   }
 }
