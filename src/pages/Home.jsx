@@ -10,14 +10,27 @@ import { formatDate } from '../utils/format.js'
 function FeaturedReview({ review }) {
   const backdrop = imageUrl(review.backdropPath, 'w1280')
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-zinc-900 text-white">
+    <Link
+      to={`/inceleme/${review.id}`}
+      aria-label={`Öne çıkan inceleme: ${review.title}`}
+      className="group relative block overflow-hidden rounded-2xl bg-zinc-900 text-white ring-1 ring-transparent transition duration-300 hover:shadow-2xl hover:shadow-pit-500/20 hover:ring-pit-500/60 focus-visible:ring-pit-500"
+    >
       {backdrop && (
-        <img src={backdrop} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img
+          src={backdrop}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-40 transition duration-700 group-hover:scale-105 group-hover:opacity-55"
+        />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-transparent" />
       <div className="relative grid gap-8 p-6 sm:grid-cols-[200px_1fr] sm:p-10">
         <div className="hidden sm:block">
-          <Poster path={review.posterPath} title={review.movieTitle} size="w342" className="shadow-2xl" />
+          <Poster
+            path={review.posterPath}
+            title={review.movieTitle}
+            size="w342"
+            className="shadow-2xl transition duration-300 group-hover:-translate-y-1 group-hover:rotate-[-1deg]"
+          />
         </div>
         <div className="flex flex-col justify-center gap-4">
           <span className="text-xs font-semibold uppercase tracking-widest text-pit-500">Öne çıkan inceleme</span>
@@ -35,15 +48,13 @@ function FeaturedReview({ review }) {
           <div className="flex flex-wrap gap-1">
             {review.genres?.map((g) => <GenreBadge key={g} genre={g} />)}
           </div>
-          <Link
-            to={`/inceleme/${review.id}`}
-            className="mt-2 w-fit rounded-md bg-pit-500 px-4 py-2 text-sm font-medium hover:bg-pit-600"
-          >
-            İncelemeyi oku →
-          </Link>
+          {/* Tüm alan bağlantı olduğu için bu yalnızca görsel bir ipucu */}
+          <span className="mt-2 w-fit rounded-md bg-pit-500 px-4 py-2 text-sm font-medium transition group-hover:bg-pit-600">
+            İncelemeyi oku <span className="inline-block transition group-hover:translate-x-1">→</span>
+          </span>
         </div>
       </div>
-    </section>
+    </Link>
   )
 }
 
