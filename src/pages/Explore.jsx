@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { allGenres, filterReviews } from '../data/reviews.js'
 import ReviewCard from '../components/ReviewCard.jsx'
+import Select from '../components/Select.jsx'
 
 const SORTS = [
   ['newest', 'En yeni'],
@@ -17,8 +18,6 @@ const RATINGS = [
   [4.5, '4.5+ yıldız'],
 ]
 
-const selectCls =
-  'rounded-md border border-night-300 bg-night-50 px-3 py-2 text-sm outline-none focus:border-pit-500 dark:border-night-700 dark:bg-night-950'
 
 export default function Explore() {
   // Filtreler adres çubuğunda tutulur: paylaşılabilir ve geri tuşuyla çalışır (ör. /kesfet?q=nolan&tur=Dram)
@@ -67,26 +66,24 @@ export default function Explore() {
         />
 
         <div className="flex flex-wrap items-center gap-3">
-          <select
+          <Select
             aria-label="Puan filtresi"
-            className={selectCls}
             value={filters.minRating}
             onChange={(e) => update('puan', e.target.value, '0')}
           >
             {RATINGS.map(([v, label]) => (
               <option key={v} value={v}>{label}</option>
             ))}
-          </select>
-          <select
+          </Select>
+          <Select
             aria-label="Sıralama"
-            className={selectCls}
             value={filters.sort}
             onChange={(e) => update('sirala', e.target.value, 'newest')}
           >
             {SORTS.map(([v, label]) => (
               <option key={v} value={v}>{label}</option>
             ))}
-          </select>
+          </Select>
           {hasFilters && (
             <button
               type="button"
