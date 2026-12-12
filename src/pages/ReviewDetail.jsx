@@ -6,12 +6,15 @@ import StarRating from '../components/StarRating.jsx'
 import GenreBadge from '../components/GenreBadge.jsx'
 import SpoilerGuard from '../components/SpoilerGuard.jsx'
 import MovieExtras from '../components/MovieExtras.jsx'
+import TrailerCard from '../components/TrailerCard.jsx'
+import useMovieDetails from '../hooks/useMovieDetails.js'
 import { imageUrl } from '../services/tmdb.js'
 import { formatDate, formatRuntime, readingTime } from '../utils/format.js'
 
 export default function ReviewDetail() {
   const { id } = useParams()
   const review = getReview(id)
+  const details = useMovieDetails(review?.tmdbId)
 
   if (!review) {
     return (
@@ -23,7 +26,6 @@ export default function ReviewDetail() {
       </div>
     )
   }
-
 
   const backdrop = imageUrl(review.backdropPath, 'w1280')
 
@@ -63,7 +65,7 @@ export default function ReviewDetail() {
         </div>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_260px]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
         <SpoilerGuard active={review.hasSpoiler}>
           <div className="prose prose-zinc max-w-none dark:prose-invert prose-headings:font-display prose-headings:tracking-wide prose-h2:text-3xl">
             <p className="lead">{review.summary}</p>
@@ -71,7 +73,9 @@ export default function ReviewDetail() {
           </div>
         </SpoilerGuard>
 
-        <aside className="flex flex-col gap-6 text-sm">
+        {/* Uzun yazılarda yan alan ekranda kalsın */}
+        <aside className="flex flex-col gap-6 self-start text-sm lg:sticky lg:top-20">
+          <TrailerCard details={details} />
           {review.pros?.length > 0 && (
             <div>
               <h3 className="mb-2 font-semibold text-emerald-600 dark:text-emerald-400">👍 Artılar</h3>
@@ -104,7 +108,7 @@ export default function ReviewDetail() {
         </aside>
       </div>
 
-      <MovieExtras tmdbId={review.tmdbId} />
+      <MovieExtras details={details} />
     </article>
   )
 }

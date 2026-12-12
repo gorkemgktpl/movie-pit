@@ -1,48 +1,19 @@
-import { useEffect, useState } from 'react'
-import { getMovieDetails, imageUrl, isTmdbConfigured } from '../services/tmdb.js'
+import { imageUrl } from '../services/tmdb.js'
 import Poster from './Poster.jsx'
 
-// TMDB'den oyuncular, fragman ve benzer filmler
-export default function MovieExtras({ tmdbId }) {
-  const [state, setState] = useState({ status: 'loading', movie: null })
-
-  useEffect(() => {
-    if (!isTmdbConfigured || !tmdbId) return
-    const controller = new AbortController()
-    getMovieDetails(tmdbId, { signal: controller.signal })
-      .then((movie) => setState({ status: 'done', movie }))
-      .catch((err) => {
-        if (err.name !== 'AbortError') setState({ status: 'error', movie: null, message: err.message })
-      })
-    return () => controller.abort()
-  }, [tmdbId])
-
-  if (!isTmdbConfigured || !tmdbId) return null
-  if (state.status === 'loading') {
+// TMDB'den oyuncular ve benzer filmler (fragman yan alanda, TrailerCard'da)
+export default function MovieExtras({ details }) {
+  if (details.status === 'disabled') return null
+  if (details.status === 'loading') {
     return <div className="h-40 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-900" />
   }
-  if (state.status === 'error') {
-    return <p className="text-sm text-zinc-500">Film bilgileri yüklenemedi: {state.message}</p>
+  if (details.status === 'error') {
+    return <p className="text-sm text-zinc-500">Film bilgileri yüklenemedi: {details.message}</p>
   }
 
-  const { movie } = state
+  const { movie } = details
   return (
     <div className="flex flex-col gap-10">
-      {movie.trailerKey && (
-        <section className="flex flex-col gap-4">
-          <h2 className="font-display text-3xl tracking-wide">Fragman</h2>
-          <div className="aspect-video overflow-hidden rounded-xl">
-            <iframe
-              className="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${movie.trailerKey}`}
-              title={`${movie.title} fragmanı`}
-              allow="encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        </section>
-      )}
-
       {movie.cast.length > 0 && (
         <section className="flex flex-col gap-4">
           <h2 className="font-display text-3xl tracking-wide">Oyuncular</h2>
