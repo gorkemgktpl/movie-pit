@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Markdown from 'react-markdown'
-import { useReviews } from '../context/ReviewsContext.jsx'
+import useReviews from '../hooks/useReviews.js'
 import Poster from '../components/Poster.jsx'
 import StarRating from '../components/StarRating.jsx'
 import GenreBadge from '../components/GenreBadge.jsx'

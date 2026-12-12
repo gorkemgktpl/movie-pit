@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Markdown from 'react-markdown'
-import { useReviews } from '../context/ReviewsContext.jsx'
+import useReviews from '../hooks/useReviews.js'
 import MovieSearch from '../components/MovieSearch.jsx'
 import RatingInput from '../components/RatingInput.jsx'
 import Poster from '../components/Poster.jsx'
@@ -59,6 +59,7 @@ function fromForm(f) {
     runtime: f.runtime ? Number(f.runtime) : null,
     posterPath: f.posterPath.trim() || null,
     backdropPath: f.backdropPath || null,
+    posterLang: f.posterLang ?? null,
     rating: f.rating,
     title: f.title.trim(),
     summary: f.summary.trim(),
@@ -128,6 +129,7 @@ function ReviewFormInner({ existing }) {
       runtime: movie.runtime ?? '',
       posterPath: movie.posterPath ?? '',
       backdropPath: movie.backdropPath ?? '',
+      posterLang: 'en', // getMovieDetails orijinal (İngilizce) afişi verir
     }))
     setErrors((e) => ({ ...e, movieTitle: undefined }))
   }

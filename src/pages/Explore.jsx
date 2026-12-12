@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { useReviews } from '../context/ReviewsContext.jsx'
+import useReviews from '../hooks/useReviews.js'
 import { filterReviews, getAllGenres } from '../services/reviews.js'
 import ReviewCard from '../components/ReviewCard.jsx'
 

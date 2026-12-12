@@ -48,15 +48,26 @@ function toSummary(m) {
   }
 }
 
+// Afişler: language=tr-TR ile TMDB Türkçe afiş verir. Metinler Türkçe kalsın, afişler orijinal
+// (İngilizce) olsun diye aynı liste bir de en-US ile istenir ve yalnızca afiş adresleri alınır.
+const ORIGINAL_POSTERS = { language: 'en-US' }
+
+async function listWithOriginalPosters(path, params, options) {
+  const [tr, en] = await Promise.all([
+    request(path, params, options),
+    request(path, { ...params, ...ORIGINAL_POSTERS }, options),
+  ])
+  const posters = new Map(en.results.map((m) => [m.id, m.poster_path]))
+  return tr.results.map((m) => ({ ...toSummary(m), posterPath: posters.get(m.id) ?? m.poster_path }))
+}
+
 export async function searchMovies(query, options) {
   if (!query.trim()) return []
-  const data = await request('/search/movie', { query, include_adult: 'false' }, options)
-  return data.results.map(toSummary)
+  return listWithOriginalPosters('/search/movie', { query, include_adult: 'false' }, options)
 }
 
 export async function getPopularMovies(options) {
-  const data = await request('/movie/popular', {}, options)
-  return data.results.map(toSummary)
+  return listWithOriginalPosters('/movie/popular', {}, options)
 }
 
 // TMDB'nin Türkçe tür adlarını uygulamadaki adlarla eşler
@@ -66,17 +77,30 @@ const normalizeGenre = (name) => GENRE_NAMES[name] ?? name
 // Detay: tür, süre, yönetmen, oyuncular, fragman ve benzer filmler tek istekte
 // (benzer filmler için "recommendations" kullanılır; "similar" çok alakasız sonuç veriyor)
 export async function getMovieDetails(tmdbId, options) {
-  const m = await request(
-    `/movie/${tmdbId}`,
-    { append_to_response: 'credits,videos,recommendations', include_video_language: 'tr,en' },
-    options,
-  )
+  const [m, recommendations] = await Promise.all([
+    request(
+      `/movie/${tmdbId}`,
+      {
+        append_to_response: 'credits,videos,images',
+        include_video_language: 'tr,en',
+        include_image_language: 'en,null', // İngilizce ve yazısız afişler
+      },
+      options,
+    ),
+    listWithOriginalPosters(`/movie/${tmdbId}/recommendations`, {}, options),
+  ])
+  // TMDB'nin ana İngilizce afişi listede ilk sıradaki "en" afişidir
+  const posters = m.images?.posters ?? []
+  const originalPoster =
+    posters.find((p) => p.iso_639_1 === 'en')?.file_path ?? posters[0]?.file_path ?? m.poster_path
+
   const trailer =
     m.videos?.results.find((v) => v.site === 'YouTube' && v.type === 'Trailer' && v.iso_639_1 === 'tr') ??
     m.videos?.results.find((v) => v.site === 'YouTube' && v.type === 'Trailer')
 
   return {
     ...toSummary(m),
+    posterPath: originalPoster,
     genres: m.genres.map((g) => normalizeGenre(g.name)),
     runtime: m.runtime,
     tagline: m.tagline,
@@ -88,6 +112,6 @@ export async function getMovieDetails(tmdbId, options) {
       profilePath: c.profile_path,
     })),
     trailerKey: trailer?.key ?? null,
-    similar: (m.recommendations?.results ?? []).slice(0, 6).map(toSummary),
+    similar: recommendations.slice(0, 6),
   }
 }
