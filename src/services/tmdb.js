@@ -28,8 +28,10 @@ async function request(path, params = {}, { signal } = {}) {
 }
 
 // Afiş/arka plan görseli adresi. size: w92, w185, w342, w500, w780, original
+// Elle girilmiş tam adresler (https://...) olduğu gibi döner.
 export function imageUrl(path, size = 'w500') {
-  return path ? `${IMAGE_URL}/${size}${path}` : null
+  if (!path) return null
+  return path.startsWith('http') ? path : `${IMAGE_URL}/${size}${path}`
 }
 
 // Arama sonuçlarını formda kullanılacak sade bir biçime çevirir
