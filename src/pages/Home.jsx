@@ -13,7 +13,7 @@ function FeaturedReview({ review }) {
     <Link
       to={`/inceleme/${review.id}`}
       aria-label={`Öne çıkan inceleme: ${review.title}`}
-      className="group relative block overflow-hidden rounded-2xl bg-zinc-900 text-white ring-1 ring-transparent transition duration-300 hover:shadow-2xl hover:shadow-pit-500/20 hover:ring-pit-500/60 focus-visible:ring-pit-500"
+      className="group relative block overflow-hidden rounded-2xl bg-night-900 text-white ring-1 ring-transparent transition duration-300 hover:shadow-2xl hover:shadow-pit-500/20 hover:ring-pit-500/60 focus-visible:ring-pit-500"
     >
       {backdrop && (
         <img
@@ -22,7 +22,7 @@ function FeaturedReview({ review }) {
           className="absolute inset-0 h-full w-full object-cover opacity-40 transition duration-700 group-hover:scale-105 group-hover:opacity-55"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-night-950 via-night-950/80 to-transparent" />
       <div className="relative grid gap-8 p-6 sm:grid-cols-[200px_1fr] sm:p-10">
         <div className="hidden sm:block">
           <Poster
@@ -35,16 +35,16 @@ function FeaturedReview({ review }) {
         <div className="flex flex-col justify-center gap-4">
           <span className="text-xs font-semibold uppercase tracking-widest text-pit-500">Öne çıkan inceleme</span>
           <h1 className="font-display text-5xl leading-none tracking-wide sm:text-6xl">{review.title}</h1>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-300">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-night-300">
             <span className="font-semibold text-white">
               {review.movieTitle} ({review.year})
             </span>
-            <span className="text-zinc-400">{review.originalTitle}</span>
+            <span className="text-night-400">{review.originalTitle}</span>
             <span>·</span>
             <span>{review.director}</span>
             <StarRating value={review.rating} />
           </div>
-          <p className="max-w-2xl text-zinc-300">{review.summary}</p>
+          <p className="max-w-2xl text-night-300">{review.summary}</p>
           <div className="flex flex-wrap gap-1">
             {review.genres?.map((g) => <GenreBadge key={g} genre={g} />)}
           </div>
@@ -74,9 +74,9 @@ export default function Home() {
           { label: 'Ortalama puan', value: average.toFixed(1) },
           { label: 'Son inceleme', value: formatDate(sorted[0].createdAt) },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+          <div key={s.label} className="rounded-xl border border-night-200 p-4 dark:border-night-800">
             <div className="font-display text-3xl tracking-wide">{s.value}</div>
-            <div className="text-xs text-zinc-500">{s.label}</div>
+            <div className="text-xs text-night-500">{s.label}</div>
           </div>
         ))}
       </section>

@@ -18,7 +18,7 @@ const RATINGS = [
 ]
 
 const selectCls =
-  'rounded-md border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-pit-500 dark:border-zinc-700 dark:bg-zinc-950'
+  'rounded-md border border-night-300 bg-night-50 px-3 py-2 text-sm outline-none focus:border-pit-500 dark:border-night-700 dark:bg-night-950'
 
 export default function Explore() {
   // Filtreler adres çubuğunda tutulur: paylaşılabilir ve geri tuşuyla çalışır (ör. /kesfet?q=nolan&tur=Dram)
@@ -53,7 +53,7 @@ export default function Explore() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <h1 className="font-display text-5xl tracking-wide">İncelemeler</h1>
-        <p className="text-zinc-500">Blogdaki tüm incelemeler arasında film adı, yönetmen veya etiketle ara.</p>
+        <p className="text-night-500">Blogdaki tüm incelemeler arasında film adı, yönetmen veya etiketle ara.</p>
       </header>
 
       <div className="flex flex-col gap-4">
@@ -63,7 +63,7 @@ export default function Explore() {
           onChange={(e) => update('q', e.target.value)}
           placeholder="Ara: film, yönetmen, etiket…"
           aria-label="İncelemelerde ara"
-          className="w-full rounded-md border border-zinc-300 bg-transparent px-4 py-3 outline-none focus:border-pit-500 dark:border-zinc-700"
+          className="w-full rounded-md border border-night-300 bg-transparent px-4 py-3 outline-none focus:border-pit-500 dark:border-night-700"
         />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -96,7 +96,7 @@ export default function Explore() {
               Filtreleri temizle
             </button>
           )}
-          <span className="ml-auto text-sm text-zinc-500" aria-live="polite">
+          <span className="ml-auto text-sm text-night-500" aria-live="polite">
             {results.length} inceleme
           </span>
         </div>
@@ -113,7 +113,7 @@ export default function Explore() {
                 className={`rounded-full border px-3 py-1 text-sm transition ${
                   active
                     ? 'border-pit-500 bg-pit-500 text-white'
-                    : 'border-zinc-300 hover:border-pit-500 dark:border-zinc-700'
+                    : 'border-night-300 hover:border-pit-500 dark:border-night-700'
                 }`}
               >
                 {g || 'Tümü'}

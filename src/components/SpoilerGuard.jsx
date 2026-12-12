@@ -10,10 +10,10 @@ export default function SpoilerGuard({ active, children }) {
         {children}
       </div>
       <div className="absolute inset-0 flex items-start justify-center pt-16">
-        <div className="flex flex-col items-center gap-3 rounded-xl bg-zinc-50/90 p-6 text-center shadow-lg dark:bg-zinc-900/90">
+        <div className="flex flex-col items-center gap-3 rounded-xl bg-night-50/90 p-6 text-center shadow-lg dark:bg-night-900/90">
           <span className="text-3xl">🙈</span>
           <p className="font-semibold">Bu inceleme spoiler içeriyor</p>
-          <p className="text-sm text-zinc-500">Filmi izlemediysen sonradan okumak isteyebilirsin.</p>
+          <p className="text-sm text-night-500">Filmi izlemediysen sonradan okumak isteyebilirsin.</p>
           <button
             type="button"
             onClick={() => setRevealed(true)}

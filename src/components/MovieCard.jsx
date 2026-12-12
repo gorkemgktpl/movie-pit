@@ -21,7 +21,7 @@ export default function MovieCard({ movie }) {
         )}
       </div>
       <span className="line-clamp-1 text-xs group-hover:text-pit-500">{movie.title}</span>
-      {movie.year && <span className="text-[11px] text-zinc-500">{movie.year}</span>}
+      {movie.year && <span className="text-[11px] text-night-500">{movie.year}</span>}
     </Link>
   )
 }

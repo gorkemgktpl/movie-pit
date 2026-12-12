@@ -10,13 +10,13 @@ const colors = {
   Aile: 'bg-teal-500/15 text-teal-600 dark:text-teal-400',
   Macera: 'bg-lime-500/15 text-lime-700 dark:text-lime-400',
   Suç: 'bg-red-500/15 text-red-600 dark:text-red-400',
-  Korku: 'bg-zinc-500/25 text-zinc-700 dark:text-zinc-300',
+  Korku: 'bg-night-500/25 text-night-700 dark:text-night-300',
 }
 
 export default function GenreBadge({ genre }) {
   return (
     <span
-      className={`rounded-full px-2 py-0.5 text-xs font-medium ${colors[genre] ?? 'bg-zinc-500/15 text-zinc-600 dark:text-zinc-400'}`}
+      className={`rounded-full px-2 py-0.5 text-xs font-medium ${colors[genre] ?? 'bg-night-500/15 text-night-600 dark:text-night-400'}`}
     >
       {genre}
     </span>

@@ -7,7 +7,7 @@ export default function ReviewCard({ review }) {
   return (
     <Link
       to={`/inceleme/${review.id}`}
-      className="group flex flex-col gap-3 rounded-xl p-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-900"
+      className="group flex flex-col gap-3 rounded-xl p-2 transition hover:bg-night-100 dark:hover:bg-night-900"
     >
       <div className="overflow-hidden rounded-lg">
         <Poster
@@ -20,10 +20,10 @@ export default function ReviewCard({ review }) {
       <div className="flex flex-col gap-1.5 px-1">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-semibold leading-tight">{review.movieTitle}</h3>
-          <span className="text-xs text-zinc-500">{review.year}</span>
+          <span className="text-xs text-night-500">{review.year}</span>
         </div>
         <StarRating value={review.rating} size="text-sm" />
-        <p className="line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{review.summary}</p>
+        <p className="line-clamp-2 text-sm text-night-600 dark:text-night-400">{review.summary}</p>
         <div className="flex flex-wrap gap-1">
           {review.genres?.slice(0, 2).map((g) => <GenreBadge key={g} genre={g} />)}
         </div>

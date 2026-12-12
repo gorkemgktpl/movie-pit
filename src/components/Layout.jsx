@@ -15,7 +15,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 bg-zinc-50/80 backdrop-blur dark:bg-zinc-950/80">
+      <header className="sticky top-0 z-10 bg-night-50/80 backdrop-blur dark:bg-night-950/80">
         <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
           <NavLink to="/" lang="en" className="font-display text-3xl tracking-wide text-pit-500">
             Movie Pit
@@ -42,7 +42,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-zinc-200 py-6 text-center text-xs text-zinc-500 dark:border-zinc-800">
+      <footer className="border-t border-night-200 py-6 text-center text-xs text-night-500 dark:border-night-800">
         Film verileri TMDB'den alınır. Bu ürün TMDB API'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.
       </footer>
     </div>

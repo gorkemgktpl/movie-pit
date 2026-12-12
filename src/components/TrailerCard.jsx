@@ -2,7 +2,7 @@
 export default function TrailerCard({ details }) {
   if (details.status === 'disabled' || details.status === 'error') return null
   if (details.status === 'loading') {
-    return <div className="aspect-video animate-pulse rounded-lg bg-zinc-200 dark:bg-zinc-900" />
+    return <div className="aspect-video animate-pulse rounded-lg bg-night-200 dark:bg-night-900" />
   }
   const { movie } = details
   if (!movie.trailerKey) return null

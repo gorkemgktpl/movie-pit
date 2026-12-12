@@ -5,10 +5,10 @@ import MovieCard from './MovieCard.jsx'
 export default function MovieExtras({ details }) {
   if (details.status === 'disabled') return null
   if (details.status === 'loading') {
-    return <div className="h-40 animate-pulse rounded-xl bg-zinc-200 dark:bg-zinc-900" />
+    return <div className="h-40 animate-pulse rounded-xl bg-night-200 dark:bg-night-900" />
   }
   if (details.status === 'error') {
-    return <p className="text-sm text-zinc-500">Film bilgileri yüklenemedi: {details.message}</p>
+    return <p className="text-sm text-night-500">Film bilgileri yüklenemedi: {details.message}</p>
   }
 
   const { movie } = details
@@ -28,11 +28,11 @@ export default function MovieExtras({ details }) {
                     className="h-12 w-12 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="h-12 w-12 rounded-full bg-zinc-300 dark:bg-zinc-800" />
+                  <div className="h-12 w-12 rounded-full bg-night-300 dark:bg-night-800" />
                 )}
                 <div className="text-sm leading-tight">
                   <div className="font-medium">{c.name}</div>
-                  <div className="text-xs text-zinc-500">{c.character}</div>
+                  <div className="text-xs text-night-500">{c.character}</div>
                 </div>
               </li>
             ))}

@@ -36,7 +36,7 @@ export default function ReviewDetail() {
         {backdrop && (
           <img src={backdrop} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-50 to-transparent dark:from-zinc-950" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night-50 to-transparent dark:from-night-950" />
         <div className="relative grid gap-6 sm:grid-cols-[220px_1fr]">
           <Poster path={review.posterPath} title={review.movieTitle} className="mx-auto max-w-[220px] shadow-xl" />
           <div className="flex flex-col justify-end gap-3">
@@ -48,18 +48,18 @@ export default function ReviewDetail() {
               <Link
                 to={`/film/${review.tmdbId}`}
                 title="Film sayfasına git"
-                className="font-semibold underline decoration-zinc-400/50 decoration-1 underline-offset-4 transition hover:text-pit-500 hover:decoration-pit-500"
+                className="font-semibold underline decoration-night-400/50 decoration-1 underline-offset-4 transition hover:text-pit-500 hover:decoration-pit-500"
               >
                 {review.movieTitle}
               </Link>{' '}
-              <span className="text-zinc-500">({review.year})</span>
-              <span className="block text-sm text-zinc-500">{review.originalTitle}</span>
+              <span className="text-night-500">({review.year})</span>
+              <span className="block text-sm text-night-500">{review.originalTitle}</span>
             </p>
-            <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-night-600 dark:text-night-400">
               {review.director && (
                 <div>
                   <dt className="inline">Yönetmen: </dt>
-                  <dd className="inline font-medium text-zinc-900 dark:text-zinc-100">{review.director}</dd>
+                  <dd className="inline font-medium text-night-900 dark:text-night-100">{review.director}</dd>
                 </div>
               )}
               {review.runtime > 0 && <div>{formatRuntime(review.runtime)}</div>}
@@ -104,7 +104,7 @@ export default function ReviewDetail() {
                 <Link
                   key={t}
                   to={`/kesfet?q=${encodeURIComponent(t)}`}
-                  className="rounded bg-zinc-200 px-2 py-0.5 text-xs hover:text-pit-500 dark:bg-zinc-800"
+                  className="rounded bg-night-200 px-2 py-0.5 text-xs hover:text-pit-500 dark:bg-night-800"
                 >
                   #{t}
                 </Link>

@@ -8,8 +8,21 @@
   --font-display: "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
   --color-pit-500: #e11d48;
   --color-pit-600: #be123c;
+
+  /* "night": siyah ile lacivert arası koyu tema paleti (açık tonlar slate tabanlı) */
+  --color-night-50: #f8fafc;
+  --color-night-100: #eef2f8;
+  --color-night-200: #e2e8f0;
+  --color-night-300: #cbd5e1;
+  --color-night-400: #98a3b8;
+  --color-night-500: #7a869c;
+  --color-night-600: #4f5b72;
+  --color-night-700: #313c55;
+  --color-night-800: #1f2940;
+  --color-night-900: #141c30;
+  --color-night-950: #0b1122;
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-night-50 text-night-900 antialiased dark:bg-night-950 dark:text-night-100;
 }
