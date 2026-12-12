@@ -3,7 +3,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 const links = [
   { to: '/', label: 'Ana Sayfa' },
-  { to: '/kesfet', label: 'Keşfet' },
+  { to: '/kesfet', label: 'İncelemeler' },
   { to: '/izleme-listesi', label: 'İzleme Listesi' },
   { to: '/hakkimda', label: 'Hakkımda' },
 ]
@@ -37,12 +37,6 @@ export default function Layout() {
               </li>
             ))}
           </ul>
-          <NavLink
-            to="/yeni"
-            className="rounded-md bg-pit-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-pit-600"
-          >
-            + İnceleme Yaz
-          </NavLink>
         </nav>
       </header>
 

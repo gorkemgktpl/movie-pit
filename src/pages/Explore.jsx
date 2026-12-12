@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import useReviews from '../hooks/useReviews.js'
-import { filterReviews, getAllGenres } from '../services/reviews.js'
+import { useSearchParams } from 'react-router-dom'
+import { allGenres, filterReviews } from '../data/reviews.js'
 import ReviewCard from '../components/ReviewCard.jsx'
 
 const SORTS = [
@@ -22,7 +21,6 @@ const selectCls =
   'rounded-md border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm outline-none focus:border-pit-500 dark:border-zinc-700 dark:bg-zinc-950'
 
 export default function Explore() {
-  const { reviews } = useReviews()
   // Filtreler adres çubuğunda tutulur: paylaşılabilir ve geri tuşuyla çalışır (ör. /kesfet?q=nolan&tur=Dram)
   const [params, setParams] = useSearchParams()
   const filters = {
@@ -44,19 +42,18 @@ export default function Explore() {
     )
   }
 
-  const genres = useMemo(() => getAllGenres(reviews), [reviews])
   const results = useMemo(
-    () => filterReviews(reviews, filters),
+    () => filterReviews(filters),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [reviews, filters.query, filters.genre, filters.minRating, filters.sort],
+    [filters.query, filters.genre, filters.minRating, filters.sort],
   )
   const hasFilters = filters.query || filters.genre || filters.minRating > 0
 
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="font-display text-5xl tracking-wide">Keşfet</h1>
-        <p className="text-zinc-500">Tüm incelemeler arasında film adı, yönetmen veya etiketle ara.</p>
+        <h1 className="font-display text-5xl tracking-wide">İncelemeler</h1>
+        <p className="text-zinc-500">Blogdaki tüm incelemeler arasında film adı, yönetmen veya etiketle ara.</p>
       </header>
 
       <div className="flex flex-col gap-4">
@@ -105,7 +102,7 @@ export default function Explore() {
         </div>
 
         <div className="flex flex-wrap gap-2" role="group" aria-label="Tür filtresi">
-          {['', ...genres].map((g) => {
+          {['', ...allGenres].map((g) => {
             const active = filters.genre === g
             return (
               <button
@@ -136,13 +133,9 @@ export default function Explore() {
         <div className="flex flex-col items-center gap-3 py-20 text-center">
           <span className="text-4xl">🎬</span>
           <p className="font-semibold">Aramana uygun inceleme bulunamadı.</p>
-          {reviews.length === 0 ? (
-            <Link to="/yeni" className="text-sm text-pit-500 hover:underline">İlk incelemeyi yaz →</Link>
-          ) : (
-            <button type="button" onClick={() => setParams({})} className="text-sm text-pit-500 hover:underline">
-              Filtreleri temizle
-            </button>
-          )}
+          <button type="button" onClick={() => setParams({})} className="text-sm text-pit-500 hover:underline">
+            Filtreleri temizle
+          </button>
         </div>
       )}
     </div>

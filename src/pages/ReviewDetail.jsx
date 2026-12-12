@@ -1,20 +1,17 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Markdown from 'react-markdown'
-import useReviews from '../hooks/useReviews.js'
+import { getReview } from '../data/reviews.js'
 import Poster from '../components/Poster.jsx'
 import StarRating from '../components/StarRating.jsx'
 import GenreBadge from '../components/GenreBadge.jsx'
 import SpoilerGuard from '../components/SpoilerGuard.jsx'
-import CommentSection from '../components/CommentSection.jsx'
 import MovieExtras from '../components/MovieExtras.jsx'
 import { imageUrl } from '../services/tmdb.js'
 import { formatDate, formatRuntime, readingTime } from '../utils/format.js'
 
 export default function ReviewDetail() {
   const { id } = useParams()
-  const navigate = useNavigate()
-  const { reviews, deleteReview } = useReviews()
-  const review = reviews.find((r) => r.id === id)
+  const review = getReview(id)
 
   if (!review) {
     return (
@@ -27,12 +24,6 @@ export default function ReviewDetail() {
     )
   }
 
-  function handleDelete() {
-    if (window.confirm(`"${review.title}" incelemesi ve yorumları silinsin mi? Bu işlem geri alınamaz.`)) {
-      deleteReview(review.id)
-      navigate('/')
-    }
-  }
 
   const backdrop = imageUrl(review.backdropPath, 'w1280')
 
@@ -54,6 +45,7 @@ export default function ReviewDetail() {
             <p className="text-lg">
               <span className="font-semibold">{review.movieTitle}</span>{' '}
               <span className="text-zinc-500">({review.year})</span>
+              <span className="block text-sm text-zinc-500">{review.originalTitle}</span>
             </p>
             <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
               {review.director && (
@@ -67,21 +59,6 @@ export default function ReviewDetail() {
               <div>{readingTime(review.content)} dk okuma</div>
             </dl>
             <StarRating value={review.rating} size="text-2xl" />
-            <div className="flex gap-2">
-              <Link
-                to={`/inceleme/${review.id}/duzenle`}
-                className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm hover:border-pit-500 dark:border-zinc-700"
-              >
-                Düzenle
-              </Link>
-              <button
-                type="button"
-                onClick={handleDelete}
-                className="rounded-md border border-zinc-300 px-3 py-1.5 text-sm hover:border-pit-500 hover:text-pit-500 dark:border-zinc-700"
-              >
-                Sil
-              </button>
-            </div>
           </div>
         </div>
       </header>
@@ -128,10 +105,6 @@ export default function ReviewDetail() {
       </div>
 
       <MovieExtras tmdbId={review.tmdbId} />
-
-      <div className="max-w-3xl">
-        <CommentSection key={review.id} reviewId={review.id} />
-      </div>
     </article>
   )
 }

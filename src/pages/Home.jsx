@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import useReviews from '../hooks/useReviews.js'
+import { reviews } from '../data/reviews.js'
 import Poster from '../components/Poster.jsx'
 import StarRating from '../components/StarRating.jsx'
 import GenreBadge from '../components/GenreBadge.jsx'
@@ -26,6 +26,7 @@ function FeaturedReview({ review }) {
             <span className="font-semibold text-white">
               {review.movieTitle} ({review.year})
             </span>
+            <span className="text-zinc-400">{review.originalTitle}</span>
             <span>·</span>
             <span>{review.director}</span>
             <StarRating value={review.rating} />
@@ -47,20 +48,6 @@ function FeaturedReview({ review }) {
 }
 
 export default function Home() {
-  const { reviews } = useReviews()
-
-  if (reviews.length === 0) {
-    return (
-      <div className="flex flex-col items-center gap-4 py-24 text-center">
-        <h1 className="font-display text-5xl">Henüz inceleme yok</h1>
-        <p className="text-zinc-500">İlk film incelemeni yazarak başla.</p>
-        <Link to="/yeni" className="rounded-md bg-pit-500 px-4 py-2 text-sm font-medium text-white hover:bg-pit-600">
-          + İnceleme Yaz
-        </Link>
-      </div>
-    )
-  }
-
   const sorted = [...reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const featured = sorted.find((r) => r.featured) ?? sorted[0]
   const latest = sorted.filter((r) => r.id !== featured.id)
