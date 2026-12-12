@@ -49,6 +49,9 @@ export default function ReviewDetail() {
               <span className="text-zinc-500">({review.year})</span>
               <span className="block text-sm text-zinc-500">{review.originalTitle}</span>
             </p>
+            <Link to={`/film/${review.tmdbId}`} className="w-fit text-sm font-medium text-pit-500 hover:underline">
+              Film sayfasına git →
+            </Link>
             <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
               {review.director && (
                 <div>

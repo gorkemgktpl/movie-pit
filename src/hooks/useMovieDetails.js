@@ -13,7 +13,7 @@ export default function useMovieDetails(tmdbId) {
     getMovieDetails(tmdbId, { signal: controller.signal })
       .then((movie) => setState({ status: 'done', movie, message: '', tmdbId }))
       .catch((err) => {
-        if (err.name !== 'AbortError') setState({ status: 'error', movie: null, message: err.message, tmdbId })
+        if (err.name !== 'AbortError') setState({ status: 'error', movie: null, message: err.message, code: err.status, tmdbId })
       })
     return () => controller.abort()
   }, [tmdbId, enabled])

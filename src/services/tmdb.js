@@ -9,7 +9,12 @@ const LANGUAGE = 'tr-TR'
 
 export const isTmdbConfigured = Boolean(TOKEN)
 
-export class TmdbError extends Error {}
+export class TmdbError extends Error {
+  constructor(message, status) {
+    super(message)
+    this.status = status
+  }
+}
 
 async function request(path, params = {}, { signal } = {}) {
   if (!isTmdbConfigured) {
@@ -22,8 +27,9 @@ async function request(path, params = {}, { signal } = {}) {
     headers: { Authorization: `Bearer ${TOKEN}`, accept: 'application/json' },
     signal,
   })
-  if (res.status === 401) throw new TmdbError('TMDB anahtarı geçersiz.')
-  if (!res.ok) throw new TmdbError(`TMDB isteği başarısız oldu (${res.status}).`)
+  if (res.status === 401) throw new TmdbError('TMDB anahtarı geçersiz.', 401)
+  if (res.status === 404) throw new TmdbError('Film bulunamadı.', 404)
+  if (!res.ok) throw new TmdbError(`TMDB isteği başarısız oldu (${res.status}).`, res.status)
   return res.json()
 }
 
@@ -94,6 +100,13 @@ export async function getMovieDetails(tmdbId, options) {
   const originalPoster =
     posters.find((p) => p.iso_639_1 === 'en')?.file_path ?? posters[0]?.file_path ?? m.poster_path
 
+  // Türkçe özeti olmayan filmlerde İngilizce özete düş
+  let overview = m.overview
+  if (!overview) {
+    const en = await request(`/movie/${tmdbId}`, ORIGINAL_POSTERS, options)
+    overview = en.overview
+  }
+
   const trailer =
     m.videos?.results.find((v) => v.site === 'YouTube' && v.type === 'Trailer' && v.iso_639_1 === 'tr') ??
     m.videos?.results.find((v) => v.site === 'YouTube' && v.type === 'Trailer')
@@ -101,6 +114,10 @@ export async function getMovieDetails(tmdbId, options) {
   return {
     ...toSummary(m),
     posterPath: originalPoster,
+    overview,
+    releaseDate: m.release_date || null,
+    voteCount: m.vote_count,
+    countries: m.production_countries.map((c) => c.name),
     genres: m.genres.map((g) => normalizeGenre(g.name)),
     runtime: m.runtime,
     tagline: m.tagline,

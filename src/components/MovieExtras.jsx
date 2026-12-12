@@ -1,5 +1,5 @@
 import { imageUrl } from '../services/tmdb.js'
-import Poster from './Poster.jsx'
+import MovieCard from './MovieCard.jsx'
 
 // TMDB'den oyuncular ve benzer filmler (fragman yan alanda, TrailerCard'da)
 export default function MovieExtras({ details }) {
@@ -45,9 +45,8 @@ export default function MovieExtras({ details }) {
           <h2 className="font-display text-3xl tracking-wide">Benzer filmler</h2>
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
             {movie.similar.map((m) => (
-              <li key={m.tmdbId} className="flex flex-col gap-1">
-                <Poster path={m.posterPath} title={m.title} size="w185" />
-                <span className="line-clamp-1 text-xs">{m.title}</span>
+              <li key={m.tmdbId}>
+                <MovieCard movie={m} />
               </li>
             ))}
           </ul>
